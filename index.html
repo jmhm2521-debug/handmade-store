@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handmade | صُنع بحب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{font-family:Cairo,sans-serif;color:#282b1c;background:#f8f4eb;--green:#344d22;--deep:#183a2a;--sage:#e6ead6;--cream:#f8f4eb;--brown:#9a6a43;--line:#e5d8c5}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;border:0}a{text-decoration:none;color:inherit}
+.top-strip{background:var(--green);color:#fff;text-align:center;padding:8px;font-size:13px}
+.site-header{min-height:86px;display:flex;align-items:center;justify-content:space-between;padding:12px 5%;gap:24px;background:#fffcf6;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--green)}.brand-mark{background:#e8eadb;border-radius:50%;padding:10px}.brand b{font:700 32px Amiri,serif;display:block;line-height:1}.brand small{font-size:11px;display:block;text-align:center}
+.search{display:flex;align-items:center;gap:10px;background:#f4efe6;border:1px solid var(--line);border-radius:28px;padding:10px 16px;width:300px}.search input{border:0;background:none;outline:none;width:100%}
+.icon-btn{background:none;color:var(--green);padding:8px;position:relative}.menu-btn{display:none;font-size:22px}
+.nav{display:flex;justify-content:center;gap:44px;padding:18px;border-bottom:1px solid var(--line);background:#fffcf6;font-weight:600}.nav a:hover{color:#78904c}
+.hero{display:grid;grid-template-columns:44% 56%;margin:22px 3%;min-height:350px;background:#e9dfcb;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #49351b15}.hero-copy{padding:45px 10% 32px;align-self:center}.eyebrow{letter-spacing:3px;color:#8a795d;font-size:11px}.hero h1{font-size:clamp(30px,4vw,52px);line-height:1.35;color:var(--green);margin:12px 0}.hero p{font-size:18px;color:#625b4b}.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;padding:13px 25px;border-radius:30px;font-weight:700;box-shadow:0 5px 12px #344d2220}.cta:disabled{opacity:.5;cursor:not-allowed}.hero-note{color:#7a6d53;font-size:12px;margin-top:25px}.hero-art{min-height:350px}.hero-art img{width:100%;height:100%;object-fit:cover}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 4%}.benefits div{background:#e8ead9;padding:20px 12px;border-radius:15px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--green)}.benefits small{font-size:12px;color:#6d705b}
+.section{padding:25px 4% 45px}.section-title{text-align:center;color:var(--green);margin-bottom:22px}.section-title span{font-size:12px;color:#9a8b6c}.section-title h2{font-size:28px;margin:4px}.section-title i{display:block;width:55px;height:2px;background:#9b9c70;margin:10px auto}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category-tile{border-radius:16px;overflow:hidden;background:#e6ddcc;position:relative;padding:0;height:170px;color:#2b301e;font-weight:700}.category-tile img{width:100%;height:100%;object-fit:cover;opacity:.85}.category-tile span{position:absolute;bottom:12px;right:10%;left:10%;background:#fffaf0e8;border-radius:20px;padding:8px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}.filters button{background:#ece6d8;border-radius:25px;padding:9px 20px;color:#5d604a}.filters .selected{background:var(--green);color:#fff}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{background:#fffaf3;border:1px solid #e8ddcc;border-radius:17px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}.product:hover{transform:translateY(-5px);box-shadow:0 12px 25px #2c351a15}.product-img{height:220px;position:relative;background:#e9ddca}.product-img img{width:100%;height:100%;object-fit:cover}.ribbon{position:absolute;right:12px;top:12px;background:#344d22;color:#fff;border-radius:20px;padding:5px 12px;font-size:11px}.product-info{padding:16px;text-align:center;display:flex;flex-direction:column;flex:1}.product-info h3{margin:0 0 6px;font-size:17px}.product-info p{font-size:12px;color:#88816f;min-height:35px;margin:0}.product-info strong{display:block;color:var(--green);font-size:19px;margin:auto 0 8px;padding-top:10px}.buy{display:block;width:100%;background:#344d22;color:#fff;padding:10px;border-radius:24px;font-size:13px;font-weight:700;margin-top:8px}.buy.secondary{background:#e9e3d5;color:var(--green)}
+.empty-state{grid-column:1/-1;text-align:center;padding:40px;color:#7a7260}
+footer{text-align:center;padding:35px;background:#1d3828;color:#f7f0e4}footer p{color:#d6d9c8}footer .brand{justify-content:center;color:#f7f0e4}
+.modal-bg{position:fixed;inset:0;background:#15231888;display:grid;place-items:center;padding:20px;z-index:9}.modal{background:#fff;padding:30px;border-radius:18px;width:min(520px,100%);max-height:90vh;overflow:auto;position:relative}.modal h2{margin-top:0}.modal label{display:block;margin:16px 0;font-size:13px;font-weight:700}.modal input,.modal textarea{display:block;width:100%;padding:12px;border:1px solid #dce1d4;border-radius:9px;margin-top:7px;background:#fbfcf9}.modal textarea{min-height:75px}.close{float:left;background:#eee;border-radius:50%;padding:6px 10px}.full{width:100%;margin-top:12px}.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:10px 0}.qty-controls{display:flex;align-items:center;gap:6px}.cart-item button{background:#f2e8dc;border-radius:12px;padding:5px 10px}.modal-note{display:block;margin-top:10px;color:#6c6a5e}
+.toast{position:fixed;bottom:25px;left:25px;background:#1c3828;color:#fff;padding:14px 22px;border-radius:10px;z-index:10}
+@media(max-width:900px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;flex-direction:column;gap:12px;padding:14px 5%}
+  .nav.open{display:flex}
+  .hero{grid-template-columns:1fr}.hero-art{height:260px;min-height:0;order:-1}.hero-copy{padding:25px}
+  .products,.categories{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}.search{width:auto;flex:1}
+}
+@media(max-width:560px){.site-header{padding:12px;gap:8px}.brand b{font-size:23px}.search{max-width:140px;padding:8px}.hero{margin:12px}.hero h1{font-size:30px}.benefits{margin:12px}.section{padding:20px 12px}.products{gap:10px}.product-img{height:150px}.product-info{padding:10px}.product-info h3{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="top-strip">🎁 شحن سريع لجميع المحافظات — هدايا مصنوعة بحب</div>
+<header class="site-header">
+  <button type="button" class="icon-btn menu-btn" aria-label="القائمة" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+  <div class="brand"><span class="brand-mark">🍃</span><div><b>Handmade</b><small>صُنع بحب ♥</small></div></div>
+  <div class="search">⌕ <input id="search" placeholder="ابحث عن منتج..." oninput="renderProducts()"></div>
+  <button type="button" class="icon-btn" aria-label="سلة المشتريات" onclick="openCart()">🛍️ <span id="cartCount">0</span></button>
+</header>
+<nav class="nav" aria-label="التنقل الرئيسي">
+  <a href="#">الأساسية</a>
+  <a href="#categories">الأقسام</a>
+  <a href="#products">الأكثر مبيعًا</a>
+  <a href="#products">الجديد</a>
+  <a href="#contact">تواصل معنا</a>
+</nav>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">HANDMADE WITH LOVE</span>
+      <h1>منتجات هاند ميد<br>بأسلوب طبيعي</h1>
+      <p>جودة عالية.. تفاصيل تصنع الفرق</p>
+      <a href="#products" class="cta">تسوق الآن ←</a>
+      <div class="hero-note">⭐ كل قطعة لها حكاية خاصة</div>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80" alt="منتجات هاند ميد">
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div>🚚<b>شحن سريع</b><small>لكل المحافظات</small></div>
+    <div>🛡️<b>دفع آمن</b><small>طرق دفع متعددة</small></div>
+    <div>🎁<b>هدايا مميزة</b><small>بكل حب</small></div>
+    <div>🎧<b>دعم فني</b><small>على مدار الساعة</small></div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-title"><span>اختاري لمستك</span><h2>أقسامنا</h2><i></i></div>
+    <div class="categories" id="categoryTiles"></div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-title"><span>قطع فريدة صنعت بحب</span><h2>أحدث المنتجات</h2><i></i></div>
+    <div class="filters" id="filters"></div>
+    <div class="products" id="productGrid"></div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="brand"><span>🍃</span><b>Handmade</b></div>
+  <p>كل قطعة مصنوعة يدويًا.. وكل تفصيلة فيها حب.</p>
+  <p>للتواصل والشكاوى: <a href="tel:01207656982">01207656982</a> · <a href="https://wa.me/201207656982" target="_blank" rel="noopener">واتساب</a></p>
+  <small>© Handmade Store · by aya</small>
+</footer>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<script>
+const FALLBACK_IMG = 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80';
+const products = [
+  {id:'p1',name:'شنطة كروشيه يدوية',category:'إكسسوارات',price:450,description:'شنطة مصنوعة يدويًا بخيوط قطنية عالية الجودة',image:FALLBACK_IMG,featured:true},
+  {id:'p2',name:'باقة ورد كروشيه',category:'أشغال كروشيه',price:300,description:'باقة ورد بتفاصيل دقيقة ولمسة دافئة',image:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',featured:true},
+  {id:'p3',name:'دبدوب تيدي محبوك',category:'هدايا مميزة',price:400,description:'هدية لطيفة مصنوعة بحب',image:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=900&q=80',featured:true},
+  {id:'p4',name:'ميدالية كروشيه',category:'إكسسوارات',price:150,description:'إضافة جميلة لمفاتيحك أو حقيبتك',image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80'},
+  {id:'p5',name:'ديكور نبات منزلي',category:'ديكورات منزلية',price:350,description:'ديكور بسيط يضيف روحًا للمكان',image:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=80'},
+  {id:'p6',name:'هدية بتغليف مميز',category:'هدايا مميزة',price:250,description:'هدية جاهزة لتقديمها لمن تحب',image:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=80'}
+];
+const cats = ['الكل','إكسسوارات','ديكورات منزلية','أشغال كروشيه','هدايا مميزة'];
+let category = 'الكل';
+let cart = loadCart();
+
+function loadCart() {
+  try { return JSON.parse(localStorage.getItem('handmade_cart') || '[]'); }
+  catch { return []; }
+}
+function saveCart() {
+  try { localStorage.setItem('handmade_cart', JSON.stringify(cart)); } catch {}
+  updateCartCount();
+}
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function renderProducts() {
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.getElementById('filters').innerHTML = cats.map(c =>
+    `<button type="button" class="${category===c?'selected':''}" onclick="category='${c}';renderProducts()">${c}</button>`
+  ).join('');
+
+  const filtered = products.filter(p =>
+    (category === 'الكل' || p.category === category) &&
+    (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+  );
+
+  document.getElementById('productGrid').innerHTML = filtered.length
+    ? filtered.map(p => `
+      <article class="product">
+        <div class="product-img">
+          <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+          ${p.featured ? '<span class="ribbon">مميز</span>' : ''}
+        </div>
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <strong>${p.price.toLocaleString('ar-EG')} ج.م</strong>
+          <button type="button" class="buy secondary" onclick="addCart('${p.id}')">حفظ في سلة المشتريات</button>
+          <button type="button" class="buy" onclick="addCart('${p.id}');openCart()">اطلب الآن</button>
+        </div>
+      </article>`).join('')
+    : '<p class="empty-state">لا توجد منتجات مطابقة للبحث أو القسم المختار.</p>';
+}
+
+function renderCategories() {
+  const catImages = {
+    'إكسسوارات': products[0].image,
+    'ديكورات منزلية': products[4].image,
+    'أشغال كروشيه': products[1].image,
+    'هدايا مميزة': products[5].image
+  };
+  document.getElementById('categoryTiles').innerHTML = cats.slice(1).map(c =>
+    `<button type="button" class="category-tile" onclick="category='${c}';renderProducts();document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      <img src="${catImages[c]}" alt="${c}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <span>${c}</span>
+    </button>`
+  ).join('');
+}
+
+function addCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({id: product.id, name: product.name, price: product.price, qty: 1});
+  saveCart();
+  toast('تمت إضافة المنتج إلى السلة');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  saveCart();
+  openCart();
+}
+
+function removeCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  openCart();
+}
+
+let toastTimer;
+function toast(msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('toastRoot').innerHTML = `<div class="toast" onclick="this.remove()">${msg} ×</div>`;
+  toastTimer = setTimeout(() => { document.getElementById('toastRoot').innerHTML = ''; }, 3000);
+}
+
+function closeModal() {
+  document.getElementById('modalRoot').innerHTML = '';
+}
+
+function openCart() {
+  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+  const count = cart.reduce((s, p) => s + p.qty, 0);
+  document.getElementById('modalRoot').innerHTML = `
+    <div class="modal-bg" onclick="if(event.target===this)closeModal()">
+      <form class="modal" onsubmit="submitOrder(event)">
+        <button type="button" class="close" aria-label="إغلاق" onclick="closeModal()">×</button>
+        <h2>سلة المشتريات (${count})</h2>
+        ${cart.length ? cart.map(p => `
+          <div class="cart-item">
+            <span>${p.name} — ${(p.price * p.qty).toLocaleString('ar-EG')} جنيه</span>
+            <div class="qty-controls">
+              <button type="button" onclick="changeQty('${p.id}', -1)">-</button>
+              <strong>${p.qty}</strong>
+              <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+              <button type="button" onclick="removeCart('${p.id}')">حذف</button>
+            </div>
+          </div>`).join('') : '<p>السلة فارغة، أضف منتجًا أولًا.</p>'}
+        <h3>الإجمالي: ${total.toLocaleString('ar-EG')} جنيه</h3>
+        <label>الاسم بالكامل<input name="customerName" required></label>
+        <label>رقم الهاتف<input name="phone" type="tel" required></label>
+        <label>عنوان التوصيل<textarea name="address" required></textarea></label>
+        <label>ملاحظات<textarea name="notes"></textarea></label>
+        <button class="cta full" type="submit" ${cart.length ? '' : 'disabled'}>تأكيد الطلب</button>
+        <small class="modal-note">هذه نسخة واجهة HTML فقط؛ إرسال الطلبات إلى الأدمن يحتاج ربطها بباك إند.</small>
+      </form>
+    </div>`;
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  toast('الواجهة التجريبية لا تحفظ الطلب على السيرفر. يلزم ربط API الطلبات.');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+updateCartCount();
+renderProducts();
+renderCategories();
+</script>
+</body>
+</html>
